@@ -18,16 +18,6 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://siviquantlabs.com/products/daivam/</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <image:image>
-      <image:loc>https://siviquantlabs.com/assets/products/og/daivam.png</image:loc>
-      <image:title>Daivam</image:title>
-    </image:image>
-  </url>
-  <url>
     <loc>https://siviquantlabs.com/products/police-ai/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
@@ -35,6 +25,16 @@
     <image:image>
       <image:loc>https://siviquantlabs.com/assets/products/og/police-ai.png</image:loc>
       <image:title>Police AI</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://siviquantlabs.com/products/daivam/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://siviquantlabs.com/assets/products/og/daivam.png</image:loc>
+      <image:title>Daivam</image:title>
     </image:image>
   </url>
   <url>

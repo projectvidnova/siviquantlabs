@@ -1,8 +1,8 @@
 # Sivi Quant Labs
 
-> Sivi Quant Labs is an AI startup. It is training Daivam on ancient Indian
-> Vedic texts, building Police AI to automate police station work, and working
-> to bring AI into real-time 3D.
+> Sivi Quant Labs is an AI startup. It is building Police AI to automate
+> police station work, training Daivam on ancient Indian Vedic texts, and
+> working to bring AI into real-time 3D.
 
 - **Website:** https://siviquantlabs.com
 - **Contact:** connect@siviquantlabs.com
@@ -10,16 +10,16 @@
 
 ## Products
 
-- **Daivam** (Vedic astrology, in development): astrology and spiritual
-  guidance app with panchang, birth charts, astrologer chat, and temple and
-  pandit bookings. Charts are calculated from NASA JPL ephemeris data; the AI
-  is being trained on ancient Indian Vedic texts.
-  https://siviquantlabs.com/products/daivam/
 - **Police AI** (police station automation, in development): officers enter
   case facts once and AI drafts the case documents under the BNS, BNSS and BSA.
   An officer reviews, corrects and signs every document. It does not identify
   suspects, predict crime or decide charges.
   https://siviquantlabs.com/products/police-ai/
+- **Daivam** (Vedic astrology, in development): astrology and spiritual
+  guidance app with panchang, birth charts, astrologer chat, and temple and
+  pandit bookings. Charts are calculated from NASA JPL ephemeris data; the AI
+  is being trained on ancient Indian Vedic texts.
+  https://siviquantlabs.com/products/daivam/
 - **iReview** (AI code review): reviews pull requests on GitHub, GitHub
   Enterprise Server and Azure DevOps with codebase context, a two-pass
   self-check and live reasoning; five-level RBAC and cost tracking.
