@@ -27,9 +27,9 @@
   var COPY = {
     general: {
       title: 'Talk to us.',
-      sub: 'Tell us the outcome you want to move. We read everything that comes in, and we reply from a person.',
-      label: 'What would you like to move?',
-      placeholder: 'A cost, a cycle time, a conversion rate, or just the problem as you see it.',
+      sub: 'Ask for a demo, offer to test, or ask us a question. A person reads every message.',
+      label: 'What would you like to talk about?',
+      placeholder: 'The product you are interested in, and what you would use it for.',
       submit: 'Send',
       subject: 'Website enquiry',
       auto: 'Thanks for getting in touch with Sivi Quant Labs. We have your message and a person will reply, usually within one working day. This is an automatic confirmation so you know it arrived, no need to reply to it.'
@@ -86,7 +86,7 @@
     if (opts.autocomplete) input.autocomplete = opts.autocomplete;
     if (opts.inputmode) input.inputMode = opts.inputmode;
     wrap.appendChild(input);
-    wrap.appendChild(el('div', { 'class': 'err', text: opts.error || 'This field is required.' }));
+    wrap.appendChild(el('div', { 'class': 'err', id: 'err_' + opts.name, text: opts.error || 'This field is required.' }));
     return wrap;
   }
 
@@ -171,13 +171,26 @@
     }
   }
 
+  function mark(f, bad) {
+    var input = f.querySelector('input,select,textarea');
+    f.classList.toggle('invalid', bad);
+    if (!input) return;
+    if (bad) {
+      input.setAttribute('aria-invalid', 'true');
+      input.setAttribute('aria-describedby', 'err_' + input.name);
+    } else {
+      input.removeAttribute('aria-invalid');
+      input.removeAttribute('aria-describedby');
+    }
+  }
+
   function validate(e) {
     var ok = true, firstBad = null;
     Array.prototype.forEach.call(form.querySelectorAll('.field'), function (f) {
       var input = f.querySelector('input,select,textarea');
       if (!input || input.disabled || f.style.display === 'none') return;
       var bad = !input.checkValidity();
-      f.classList.toggle('invalid', bad);
+      mark(f, bad);
       if (bad) { ok = false; if (!firstBad) firstBad = input; }
     });
     if (!ok) {
@@ -219,10 +232,10 @@
     form.querySelector('[name="_autoresponse"]').value = c.auto;
 
     Array.prototype.forEach.call(form.querySelectorAll('.field'), function (f) {
-      f.classList.remove('invalid');
+      mark(f, false);
     });
 
-    lastFocus = document.activeElement;
+    lastFocus = opts.from && opts.from.closest('#menu') ? document.querySelector('.menu-btn') : document.activeElement;
     if (typeof dlg.showModal === 'function') dlg.showModal();
     else dlg.setAttribute('open', '');
     var first = form.querySelector('#f_name');
@@ -236,6 +249,7 @@
     if (typeof HTMLDialogElement === 'undefined') return;   // let mailto happen
     e.preventDefault();
     open({
+      from: t,
       mode: t.getAttribute('data-form'),
       role: t.getAttribute('data-role') || '',
       subject: t.getAttribute('data-subject') || '',

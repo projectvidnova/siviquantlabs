@@ -86,6 +86,8 @@
       btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       menu.hidden = !open;
       root.classList.toggle('menu-open', open);
+      // keep Tab inside the open menu, not on the dimmed page behind it
+      Array.prototype.forEach.call(document.querySelectorAll('main,footer,.subnav'), function (e) { e.inert = open; });
       if (open) {
         var first = menu.querySelector('a');
         if (first) first.focus();
@@ -211,4 +213,68 @@
       btn.click();
     });
   }
+})();
+
+/* How we build: product switch for the pipeline. Without JS both show. */
+(function () {
+  var pl = document.querySelector('[data-pipeline]');
+  if (!pl) return;
+  var tabs = [].slice.call(pl.querySelectorAll('.pl-tabs button'));
+  var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+  function pick(k) {
+    tabs.forEach(function (t, i) {
+      t.setAttribute('aria-selected', i === k);
+      t.tabIndex = i === k ? 0 : -1;
+      panels[i].hidden = i !== k;
+    });
+  }
+  function play() {
+    pl.classList.remove('wait', 'run');
+    void pl.offsetWidth;                 // restart the CSS animation
+    pl.classList.add('run');
+  }
+  tabs[0].parentNode.setAttribute('role', 'tablist');
+  tabs.forEach(function (t, i) {
+    t.setAttribute('role', 'tab');
+    panels[i].setAttribute('role', 'tabpanel');
+    panels[i].setAttribute('aria-labelledby', t.id);
+    panels[i].tabIndex = 0;
+    t.addEventListener('click', function () { if (panels[i].hidden) { pick(i); play(); } });
+    t.addEventListener('keydown', function (e) {
+      var n = tabs.length, to = { ArrowRight: (i + 1) % n, ArrowLeft: (i + n - 1) % n, Home: 0, End: n - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault(); tabs[to].focus(); tabs[to].click();
+    });
+  });
+  pl.classList.add('js');
+  pick(0);
+  if (!('IntersectionObserver' in window)) return;
+  pl.classList.add('wait');
+  var io = new IntersectionObserver(function (en) {
+    if (!en.some(function (e) { return e.isIntersecting; })) return;
+    io.disconnect();
+    if (pl.classList.contains('wait')) play();
+  }, { rootMargin: '0px 0px -30% 0px' });
+  io.observe(pl);
+})();
+
+/* Looping product animations get a pause button; pausing shows the finished frame. */
+(function () {
+  'use strict';
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  Array.prototype.forEach.call(document.querySelectorAll('.p-figure,.p-grid'), function (box) {
+    var imgs = Array.prototype.slice.call(box.querySelectorAll('.p-media img'));
+    if (!imgs.length) return;
+    var b = document.createElement('button'), paused = false;
+    b.type = 'button'; b.className = 'demo-pause'; b.textContent = 'Pause animation';
+    b.addEventListener('click', function () {
+      paused = !paused;
+      b.textContent = paused ? 'Play animation' : 'Pause animation';
+      imgs.forEach(function (i) {
+        if (!i.dataset.src) i.dataset.src = i.getAttribute('src');
+        i.src = paused ? i.dataset.src.replace(/(-card)?\.svg$/, '-still.svg') : i.dataset.src;
+      });
+    });
+    if (box.classList.contains('p-grid')) box.insertAdjacentElement('afterend', b); else box.appendChild(b);
+  });
 })();
